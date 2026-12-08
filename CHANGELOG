@@ -1,0 +1,81 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+## [1.0.2] - 2026-12-08
+
+### Added
+
+- Single-run mode to facilitate parallel execution---missing from the Python
+port (#19)
+
+## [1.0.0] - 2026-12-03
+
+### Changed
+
+- Validated version for our first public release.
+- Parity with the original [Python
+CLI](https://pypi.org/project/artefacts-cli/), with an exception: No resource
+tracking for now.
+
+## [0.3.1] - 2026-11-19
+
+### Added
+
+- Opt-in telemetry to help Artefacts get better if the user wants.
+
+### Fixed
+
+- Remove blob hash clash, happening with duplicated files (typically assets) (#8)
+
+## [0.3.0] - 2026-10-27
+
+### Changed
+
+- Notifications off by default. Activate with `--notify always/failure/never`.
+- Notifications on cancelled jobs report so, with number of runs completed.
+- Unknonw CLI arguments are now rejected. Docker Engine extras must be passed
+  following a double hyphen.
+
+### Fixed
+
+- Backup legacy INI config file before migrating to TOML.
+- User interrupt handling, essentially ctrl+c: Exit immediately, except on long
+  tasks (progress bars) where CLI asks first for confirmation.
+
+## [0.2.0] - 2026-10-25
+
+### Added
+
+- --show-uploads flag on the remote run command to display all files candidate
+  for upload. Modified files that would be uploaded are highlighted.
+- --verbose flag on the remote run command to add the display from
+  --show-uploads before executing the run.
+
+### Fixed
+
+- Remote runs can now be interrupted while uploading files.
+
+## [0.1.0] - 2026-10-23
+
+### Added
+
+- Initial release
+- All Artefacts features available, as port and complete rewrite of the original Python CLI.
+  Tested overall, but expecting pre-v1 issues on port performance and corner cases.
+
+
+[unreleased]: https://github.com/art-e-fact/artefacts/releases/compare/1.0.2...HEAD
+[1.0.2]: https://github.com/art-e-fact/artefacts/releases/tag/1.0.2
+[1.0.0]: https://github.com/art-e-fact/artefacts/releases/tag/1.0.0
+[0.3.1]: https://github.com/art-e-fact/artefacts/releases/tag/0.3.1
+[0.2.0]: https://github.com/art-e-fact/artefacts/releases/tag/0.2.0
+[0.1.0]: https://github.com/art-e-fact/artefacts/releases/tag/0.1.0
+[SemVer]: https://semver.org
+[@ic]: https://github.com/ic
+[@petterroea]: https://github.com/petterroea
